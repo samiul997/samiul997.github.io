@@ -40,7 +40,7 @@
 @keyframes crank-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes piston-travel{0%,100%{transform:translateY(0)}50%{transform:translateY(26px)}}
 @media(max-width:1050px){.decor-left{left:-40px;transform:scale(.8)}.decor-right{right:-40px;transform:scale(.8)}}
-@media(max-width:760px){.decor-left,.decor-right{display:none}}
+
 
 /* Hero: realistic animated mechanical assemblies */
 .decor-left{width:205px;height:245px;left:-110px;top:40px;opacity:1}
