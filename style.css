@@ -217,7 +217,7 @@ section,footer{scroll-margin-top:76px}
 .zoom-open,.sheet a{display:block;position:relative;cursor:zoom-in;width:100%;padding:0;border:none;background:#211e1c}
 .zoom-open::after,.sheet a::after{content:'+';position:absolute;right:10px;bottom:10px;color:white;background:#181716e8;border:1px solid #ffffff66;border-radius:50%;font:22px/30px Arial;width:30px;text-align:center}
 .sheet{margin:0;border:1px solid var(--border);background:var(--panel);border-radius:8px;overflow:hidden;min-width:0}
-.sheet img{display:block;width:100%;aspect-ratio:1.44;object-fit:contain;background:white}
+.sheet img{display:block;width:100%;height:auto;aspect-ratio:1.44;object-fit:contain;background:white}
 .gripper img{background:#201e1c}
 .sheet figcaption{padding:16px;font-size:16px;font-weight:bold}
 .sheet small{display:block;color:var(--orange2);font-weight:400;margin-top:4px}
@@ -265,7 +265,7 @@ html:has(#viewer[open]){overflow:hidden}
 
 /* Portfolio collection */
 .gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px}
-.gallery-heading .cad-title{margin:0}
+.gallery-heading .cad-title{margin:0;gap:12px}
 .gallery-heading .btn{white-space:normal;text-align:center}
 .gallery-filters{margin-bottom:22px}
 .sheet[hidden],.more-designs[hidden]{display:none!important}
@@ -279,3 +279,4 @@ html:has(#viewer[open]){overflow:hidden}
 .hero.motion-paused .decor *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .decor *{animation:none!important}}
 @media(max-width:600px){.gallery-heading{justify-content:center}.gallery-heading .btn{width:100%}.credentials .sheet img{aspect-ratio:1.5}.hero-section-links{font-size:13px}}
+
