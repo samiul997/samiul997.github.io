@@ -312,3 +312,6 @@ html:has(#viewer[open]){overflow:hidden}
  .nav{gap:6px;padding:12px 24px}
  .nav a{padding:6px 0}
 }
+
+#drone .zoom-open img{object-fit:contain;background:#fff}
+#drone>img{object-fit:contain;background:#fff}

@@ -50,7 +50,7 @@ window.addEventListener('hashchange', scheduleUpdate);
 updateNavigation();
 
 const projectInfo = {
-  drone: ['Research','Identifying objects in flight','OpenCV reads the video frame by frame. YOLOv8 locates each object and assigns a class, allowing the system to distinguish a bird from a drone.'],
+  drone: ['Research','Autonomous Real-Time Drone Detection and Classification System Using Deep Learning','The thesis mechanical design sheet includes isometric and orthographic views of the proposed assembly. The computer vision workflow uses OpenCV and YOLOv8 to identify and classify objects in video frames.'],
   dustbin: ['Automation','From distance to motion','The ultrasonic sensor measures the distance to the approaching hand. The Arduino uses that reading to move the servo connected to the lid, so the user can dispose of waste without touching the bin.'],
   watering: ['Automation','When the pump starts','Soil moisture determines when watering begins. The controller reads the sensor and switches the pump on when the soil is dry.'],
   cad: ['Mechanical Design','Jaw movement','The pivot joints connect each jaw to its links. Moving the links changes the gap between the jaws, making it possible to examine the opening and closing motion in the assembly.'],
