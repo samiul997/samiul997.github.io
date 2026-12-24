@@ -182,8 +182,32 @@ for (const choice of galleryFilters.querySelectorAll('button')) {
     scheduleUpdate();
   });
 }
-// Pause decorative animations offscreen and respect system motion preferences.
+// Load the animated renders only when visible; use stills for reduced motion.
 const hero = document.querySelector('.hero');
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => hero.classList.toggle('motion-paused', !entry.isIntersecting)).observe(hero);
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const smallMechanism = window.matchMedia('(max-width: 760px)');
+const mechanismImages = Array.from(document.querySelectorAll('.mechanical-motion'));
+mechanismImages.forEach(img => { img.dataset.still = img.getAttribute('src'); });
+let heroVisible = true;
+function syncMechanisms() {
+  const play = heroVisible && !document.hidden && !motionPreference.matches;
+  hero.classList.toggle('motion-paused', !play);
+  for (const img of mechanismImages) {
+    const target = play ? (smallMechanism.matches ? img.dataset.motionSmall : img.dataset.motion) : img.dataset.still;
+    if (img.getAttribute('src') !== target) img.setAttribute('src', target);
+  }
 }
+for (const img of mechanismImages) {
+  img.addEventListener('error', () => {
+    if (img.getAttribute('src') !== img.dataset.still) img.setAttribute('src', img.dataset.still);
+  });
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; syncMechanisms(); }).observe(hero);
+}
+if (motionPreference.addEventListener) motionPreference.addEventListener('change', syncMechanisms);
+else if (motionPreference.addListener) motionPreference.addListener(syncMechanisms);
+if (smallMechanism.addEventListener) smallMechanism.addEventListener('change', syncMechanisms);
+else if (smallMechanism.addListener) smallMechanism.addListener(syncMechanisms);
+document.addEventListener('visibilitychange', syncMechanisms);
+syncMechanisms();
