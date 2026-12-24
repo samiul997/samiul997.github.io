@@ -43,3 +43,103 @@ window.addEventListener('scroll', scheduleUpdate, {passive:true});
 window.addEventListener('resize', scheduleUpdate);
 window.addEventListener('pageshow', scheduleUpdate);
 updateNavigation();
+
+const projectInfo = {
+  drone: ['Research','Identifying objects in flight','OpenCV reads the video frame by frame. YOLOv8 locates each object and assigns a class, allowing the system to distinguish a bird from a drone.'],
+  dustbin: ['Automation','From distance to motion','The ultrasonic sensor measures the distance to the approaching hand. The Arduino uses that reading to move the servo connected to the lid, so the user can dispose of waste without touching the bin.'],
+  watering: ['Automation','When the pump starts','Soil moisture determines when watering begins. The controller reads the sensor and switches the pump on when the soil is dry.'],
+  cad: ['Mechanical Design','Jaw movement','The pivot joints connect each jaw to its links. Moving the links changes the gap between the jaws, making it possible to examine the opening and closing motion in the assembly.'],
+  fire: ['Automation','Prototype and design study','The Arduino Uno prototype pairs an audible warning with a status message on the LCD. The ESP32 design shown above adds an MQ-2 sensor alongside the flame sensor.']
+};
+const filters = document.querySelector('.filters');
+const grid = document.querySelector('.projects');
+const projects = [...grid.querySelectorAll('.project')];
+function filterProjects(choice) {
+  const category = choice.textContent;
+  for (const button of filters.children) button.setAttribute('aria-pressed', String(button === choice));
+  for (const card of projects) card.hidden = category !== 'All' && projectInfo[card.id][0] !== category;
+  grid.classList.toggle('filtered', category !== 'All');
+  scheduleUpdate();
+}
+filters.hidden = false;
+for (const button of filters.children) button.onclick = () => filterProjects(button);
+window.addEventListener('hashchange', () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (projects.includes(target) && target.hidden) {
+    filterProjects(filters.firstElementChild);
+    target.scrollIntoView();
+  }
+});
+const viewer = document.querySelector('#viewer');
+const picture = document.querySelector('#viewer-image');
+const pane = picture.parentElement;
+const info = document.querySelector('#details');
+const smaller = document.querySelector('#zoom-out');
+const larger = document.querySelector('#zoom-in');
+let magnification = 1;
+function zoom(value) {
+  if (!picture.naturalWidth || !viewer.open) return;
+  const width = Math.min(pane.clientWidth, parseFloat(getComputedStyle(pane).maxHeight) * picture.naturalWidth / picture.naturalHeight);
+  const centerX = (pane.scrollLeft + pane.clientWidth / 2) / pane.scrollWidth;
+  const centerY = (pane.scrollTop + pane.clientHeight / 2) / pane.scrollHeight;
+  magnification = Math.min(5, Math.max(1, value));
+  picture.style.width = Math.floor(width * magnification) + 'px';
+  pane.scrollLeft = pane.scrollWidth * centerX - pane.clientWidth / 2;
+  pane.scrollTop = pane.scrollHeight * centerY - pane.clientHeight / 2;
+  smaller.disabled = magnification === 1;
+  larger.disabled = magnification === 5;
+}
+smaller.onclick = () => zoom(magnification - 1);
+larger.onclick = () => zoom(magnification + 1);
+document.querySelector('#fit').onclick = () => zoom(1);
+document.querySelector('#close-view').onclick = () => viewer.close();
+window.addEventListener('resize', () => zoom(magnification));
+viewer.onclick = event => {
+  if (event.target !== viewer) return;
+  const rect = viewer.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+};
+function preview(image, title, card) {
+  document.querySelector('#viewer-title').textContent = title;
+  info.replaceChildren();
+  if (card) {
+    const [,label,description] = projectInfo[card.id];
+    const heading = document.createElement('h4');
+    const copy = document.createElement('p');
+    heading.textContent = label;
+    copy.textContent = description;
+    info.append(card.querySelector('.date').cloneNode(true),heading,copy,card.querySelector('.tags').cloneNode(true));
+  }
+  picture.alt = image.alt;
+  picture.onload = () => zoom(1);
+  picture.src = image.src;
+  viewer.showModal();
+  viewer.scrollTop = 0;
+  if (picture.complete) zoom(1);
+}
+if (typeof viewer.showModal === 'function') {
+  for (const card of projects) {
+    const img = card.querySelector('img');
+    const title = card.querySelector('h3').textContent;
+    const openImage = document.createElement('button');
+    openImage.className = 'zoom-open';
+    openImage.setAttribute('aria-label','Enlarge ' + title);
+    img.replaceWith(openImage);
+    openImage.append(img);
+    openImage.onclick = () => preview(img,title);
+    const more = document.createElement('button');
+    more.className = 'more';
+    more.textContent = 'View details';
+    more.setAttribute('aria-label','View details for ' + title);
+    more.setAttribute('aria-haspopup','dialog');
+    more.onclick = () => preview(img,title,card);
+    card.querySelector('.tags').after(more);
+  }
+  for (const link of document.querySelectorAll('.sheet a')) {
+    link.onclick = event => {
+      event.preventDefault();
+      const img = link.querySelector('img');
+      preview(img,img.alt);
+    };
+  }
+}
