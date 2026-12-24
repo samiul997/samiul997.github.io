@@ -22,21 +22,30 @@
 <meta name="twitter:image" content="https://samiul997.github.io/social-jet.jpg">
 <link rel="stylesheet" href="style.css?v=cad15e965">
 <style>
-#interests{padding-bottom:0}
-#interests h2,#learning h2{margin-bottom:28px;text-wrap:balance}
-#learning{padding-top:56px}
-.study-plan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1080px;margin:auto}
-.study-plan article{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:20px}
-.study-plan h3{color:var(--orange2);font-size:17px;line-height:1.35;margin:0 0 8px}
-.study-plan p{margin:0;color:#c8c4bf;line-height:1.55}
-@media(max-width:820px){
-.study-plan{grid-template-columns:1fr;gap:12px}
-.study-plan article{padding:16px}
-#interests .interest-tags{gap:7px}
-@media(max-width:480px){#interests .interest-tags{display:grid;grid-template-columns:1fr}}
-#interests .interest-tags span{padding:7px 10px;font-size:14px;text-align:center}
-#learning{padding-top:40px}
-#interests h2,#learning h2{margin-bottom:20px}
+#gallery{padding-bottom:0}
+#interests{padding:clamp(36px,5vw,72px) 16px 0}
+#learning{padding:clamp(36px,5vw,64px) 16px}
+#interests h2,#learning h2{margin-bottom:24px;font-size:clamp(20px,5.8vw,32px);text-wrap:balance}
+#interests .interest-tags,.study-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1080px;margin:auto}
+#interests .interest-tags span,.study-plan article{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:18px}
+#interests .interest-tags span,.study-plan h3{display:flex;align-items:center;gap:12px;line-height:1.4}
+#interests .interest-tags span{color:#e1deda;font-weight:500}
+#interests svg,#learning svg{flex:none;color:var(--orange2)}
+.study-plan h3{color:var(--orange2);font-size:17px;margin:0 0 10px}
+.study-plan p{color:#c8c4bf;margin:0;line-height:1.5}
+@media(max-width:860px){
+ #interests .interest-tags,.study-plan{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #interests .interest-tags span:last-child{grid-column:1/-1;justify-content:center}
+ #interests .interest-tags span,.study-plan article{padding:14px}
+}
+@media(max-width:600px){
+ #interests h2,#learning h2{margin-bottom:18px}
+ #interests .interest-tags span{flex-direction:column;text-align:center;justify-content:center;gap:7px;font-size:14px;padding:12px 6px;text-wrap:balance}
+ #interests .interest-tags span:last-child{flex-direction:row;padding:12px}
+ .study-plan{grid-template-columns:1fr}
+ .study-plan article{padding:14px 16px}
+ .study-plan h3{font-size:16px;margin-bottom:5px;gap:9px}
+ .study-plan p{font-size:14px}
 }
 </style>
 </head>
@@ -146,13 +155,15 @@
 <div class="container">
 <h2>AREAS OF INTEREST</h2>
 <div class="interest-tags">
-<span>Mechanical Design</span>
-<span>Product Design &amp; Development</span>
-<span>Manufacturing Engineering</span>
-<span>Industrial Automation</span>
-<span>Automotive Engineering</span>
-<span>Robotics &amp; Mechatronics</span>
-<span>Engineering Simulation</span>
+<span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21H3z M14 6l4 4M3 17l4 4M3 3h6L3 9zM21 15v6h-6z"/></svg>Mechanical Design</span>
+<span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Machine Design</span>
+<span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7 12 2l9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>Product Design &amp; Development</span>
+<span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21V10l7-4v5l6-4v5l3-1V3h3v18zM6 16h1m4 0h1m4 0h1"/></svg>Manufacturing Engineering</span>
+<span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM8 7v3m0 4v3m8-10v6m0 4v-1M6 10h4v4H6zM14 13h4v3h-4z"/></svg>Industrial Automation</span>
+<span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l3-6h12l3 6v7H3zM3 11h18M6 14h2m8 0h2M5 18v2m14-2v2"/></svg>Automotive Engineering</span>
+<span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h12M6 21v-3h8v3M8 18l-4-8 3-2 6 10M4 8l9-5 2 3-8 5M15 5l4 3m-3 3 3-3 3 3M16 11v3m6-3v3"/></svg>Robotics &amp; Mechatronics</span>
+<span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v17h18M6 14c4 0 4-9 7-9s3 10 8 10M6 8h1m5 6h1m5-9h1"/></svg>Engineering Simulation</span>
+<span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4l-5 5-2-2 5-5a6 6 0 0 0-8 8L3 18a2.2 2.2 0 0 0 3 3l8-8a6 6 0 0 0 7-9Z"/></svg>Maintenance &amp; Reliability Engineering</span>
 </div>
 </div>
 </section>
@@ -160,9 +171,12 @@
 <div class="container">
 <h2>LEARNING &amp; DEVELOPMENT</h2>
 <div class="study-plan">
-<article><h3>SOLIDWORKS</h3><p>Develop advanced part modeling skills and practice building assemblies with moving parts.</p></article>
-<article><h3>ANSYS</h3><p>Learn to set up structural analyses and simulate fluid flow using computational fluid dynamics (CFD).</p></article>
-<article><h3>Finite Element Analysis (FEA)</h3><p>Study how mesh size and support conditions affect stress and displacement in a loaded part.</p></article>
+<article><h3><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l6-3 6 3v7l-6 3-6-3zM3 9l6 3 6-3M9 12v7M12 4l3-2 6 3v7l-3 2M15 8l6-3"/></svg>SOLIDWORKS</h3><p>Model complex parts and test motion in assemblies.</p></article>
+<article><h3><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c6-5 14 5 20 0M2 12c6-5 14 5 20 0M2 18c6-5 14 5 20 0"/></svg>ANSYS</h3><p>Learn to set up structural and fluid flow simulations (CFD).</p></article>
+<article><h3><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 3l18 18M3 21 21 3M3 12h18M12 3v18"/></svg>Finite Element Analysis (FEA)</h3><p>Compare stress and deflection as mesh size changes.</p></article>
+<article><h3><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m0 8v6M2 12h6m8 0h6M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>GD&amp;T</h3><p>Apply geometric tolerances to shafts, holes and mating surfaces.</p></article>
+<article><h3><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h8v6H2zM14 14h8v6h-8zM10 7h8v4M14 17H6v-4"/></svg>DFM &amp; DFA</h3><p>Simplify parts for manufacturing and reduce assembly steps.</p></article>
+<article><h3><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4M18 12h4M6 5h12v14H6zM8 13q2-7 4-1t4-1"/></svg>MATLAB &amp; Simulink</h3><p>Model a mechanical system and simulate its response to changing loads.</p></article>
 </div>
 </div>
 </section>
