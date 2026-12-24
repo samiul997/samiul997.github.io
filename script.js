@@ -135,6 +135,16 @@ if (typeof viewer.showModal === 'function') {
     more.onclick = () => preview(img,title,card);
     card.querySelector('.tags').after(more);
   }
+  for (const link of document.querySelectorAll('.credential-link[data-document-title]')) {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event => {
+      // Keep normal browser behavior for modified clicks.
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const title = link.dataset.documentTitle;
+      preview({alt:title,src:link.href}, title, undefined, link.href);
+    });
+  }
   for (const link of document.querySelectorAll('.sheet a')) {
     link.onclick = event => {
       event.preventDefault();
