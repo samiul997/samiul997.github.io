@@ -261,3 +261,21 @@ html:has(#viewer[open]){overflow:hidden}
 .drawings .sheet a::after{top:10px;bottom:auto}
 @media(max-width:960px){.drawings{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.drawings{grid-template-columns:1fr}.gripper{display:block}.gripper a{width:100%}}
+
+
+/* Portfolio collection */
+.gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.gallery-heading .cad-title{margin:0}
+.gallery-heading .btn{white-space:normal;text-align:center}
+.gallery-filters{margin-bottom:22px}
+.sheet[hidden],.more-designs[hidden]{display:none!important}
+.credentials .sheet img{aspect-ratio:1.5;object-fit:contain;background:#1e1c1b;height:auto}
+.credential figcaption p{font-weight:400;font-size:14px;color:var(--muted);margin:8px 0 0}
+.ceremony{max-width:550px;margin:24px auto 0}
+.ceremony img{aspect-ratio:4/3;object-fit:cover;height:auto}
+.credential-note{font-size:13px;text-align:center;color:var(--muted);margin:16px 0 0}
+.hero-section-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;margin-top:16px;color:var(--muted)}
+.hero-section-links a{color:var(--orange2);text-decoration:underline;text-underline-offset:4px}
+.hero.motion-paused .decor *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .decor *{animation:none!important}}
+@media(max-width:600px){.gallery-heading{justify-content:center}.gallery-heading .btn{width:100%}.credentials .sheet img{aspect-ratio:1.5}.hero-section-links{font-size:13px}}

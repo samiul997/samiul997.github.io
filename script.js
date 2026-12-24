@@ -99,7 +99,7 @@ viewer.onclick = event => {
   const rect = viewer.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
 };
-function preview(image, title, card) {
+function preview(image, title, card, fullSource) {
   document.querySelector('#viewer-title').textContent = title;
   info.replaceChildren();
   if (card) {
@@ -112,7 +112,7 @@ function preview(image, title, card) {
   }
   picture.alt = image.alt;
   picture.onload = () => zoom(1);
-  picture.src = image.src;
+  picture.src = fullSource || image.currentSrc || image.src;
   viewer.showModal();
   viewer.scrollTop = 0;
   if (picture.complete) zoom(1);
@@ -139,7 +139,36 @@ if (typeof viewer.showModal === 'function') {
     link.onclick = event => {
       event.preventDefault();
       const img = link.querySelector('img');
-      preview(img,img.alt);
+      preview(img,img.alt,undefined,link.href);
     };
   }
+}
+
+
+// Filter the CAD portfolio without removing the full collection from the document.
+const galleryFilters = document.querySelector('.gallery-filters');
+const gallerySheets = [...document.querySelectorAll('#gallery .sheet[data-category]')];
+const galleryMore = document.querySelector('#gallery .more-designs');
+const gallerySummary = galleryMore.querySelector('summary');
+const galleryFeatured = document.querySelector('#gallery .drawings');
+const galleryExtended = galleryMore.querySelector('.drawings');
+const galleryHome = new Map(gallerySheets.map(sheet => [sheet,sheet.parentElement]));
+galleryFilters.hidden = false;
+for (const choice of galleryFilters.querySelectorAll('button')) {
+  choice.addEventListener('click', () => {
+    const category = choice.dataset.category;
+    for (const button of galleryFilters.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button === choice));
+    for (const sheet of gallerySheets) {
+      sheet.hidden = category !== 'all' && category !== sheet.dataset.category;
+      (category === 'all' ? galleryHome.get(sheet) : galleryFeatured).append(sheet);
+    }
+    galleryMore.hidden = category !== 'all';
+    galleryMore.open = false;
+    scheduleUpdate();
+  });
+}
+// Pause decorative animations offscreen and respect system motion preferences.
+const hero = document.querySelector('.hero');
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => hero.classList.toggle('motion-paused', !entry.isIntersecting)).observe(hero);
 }
