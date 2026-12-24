@@ -218,7 +218,7 @@ section,footer{scroll-margin-top:76px}
 .zoom-open::after,.sheet a::after{content:'+';position:absolute;right:10px;bottom:10px;color:white;background:#181716e8;border:1px solid #ffffff66;border-radius:50%;font:22px/30px Arial;width:30px;text-align:center}
 .sheet{margin:0;border:1px solid var(--border);background:var(--panel);border-radius:8px;overflow:hidden;min-width:0}
 .sheet img{display:block;width:100%;aspect-ratio:1.44;object-fit:contain;background:white}
-.sheet:first-child img{background:#201e1c}
+.gripper img{background:#201e1c}
 .sheet figcaption{padding:16px;font-size:16px;font-weight:bold}
 .sheet small{display:block;color:var(--orange2);font-weight:400;margin-top:4px}
 #gallery{padding-top:28px}
@@ -244,3 +244,20 @@ html:has(#viewer[open]){overflow:hidden}
  #viewer h3{font-size:16px}
 }
 @media(max-width:390px){.hero-buttons .btn[download]{flex-basis:80%}}
+
+.cad-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px;font-size:20px}
+.cad-title span{color:var(--orange2);font-size:14px;font-weight:500}
+.drawings{grid-template-columns:repeat(3,minmax(0,1fr))}
+.more-designs{margin:24px 0}
+.more-designs summary{list-style:none;width:fit-content;margin:0 auto 24px;cursor:pointer;border:1px solid var(--orange);border-radius:7px;color:var(--orange2);font-weight:700;padding:11px 22px}
+.more-designs summary::-webkit-details-marker{display:none}
+.more-designs summary::after{content:'+';padding-left:14px}
+.more-designs[open] summary::after{content:'−'}
+.more-designs:not([open]) summary span:last-child,.more-designs[open] summary span:first-child{display:none}
+.more-designs summary:hover{color:var(--bg);background:var(--orange2)}
+.gripper{display:flex;align-items:center}
+.gripper a{width:32%;flex-shrink:0}
+.gripper img{aspect-ratio:2}
+.drawings .sheet a::after{top:10px;bottom:auto}
+@media(max-width:960px){.drawings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.drawings{grid-template-columns:1fr}.gripper{display:block}.gripper a{width:100%}}
