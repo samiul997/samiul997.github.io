@@ -28,6 +28,10 @@ function updateNavigation() {
   sections.forEach((section, i) => {
     if (section.getBoundingClientRect().top <= marker || atEnd) active = i;
   });
+  if (links[active]?.hash === '#achievements' && location.hash === '#certificates') {
+    const certIndex = links.findIndex(link => link.hash === '#certificates');
+    if (certIndex >= 0 && Math.abs(sections[active].getBoundingClientRect().top - sections[certIndex].getBoundingClientRect().top) < 8) active = certIndex;
+  }
   if (active !== current) {
     links[current]?.removeAttribute('aria-current');
     links[active].setAttribute('aria-current', 'location');
@@ -42,6 +46,7 @@ function scheduleUpdate() {
 window.addEventListener('scroll', scheduleUpdate, {passive:true});
 window.addEventListener('resize', scheduleUpdate);
 window.addEventListener('pageshow', scheduleUpdate);
+window.addEventListener('hashchange', scheduleUpdate);
 updateNavigation();
 
 const projectInfo = {

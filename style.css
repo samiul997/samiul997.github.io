@@ -292,3 +292,23 @@ html:has(#viewer[open]){overflow:hidden}
 .credential-link:hover{color:var(--text)}
 .credential-link:focus-visible{outline:2px solid var(--orange2);outline-offset:3px;border-radius:2px}
 @media(max-width:760px){#credentials{padding:44px 18px}.credential-grid{grid-template-columns:minmax(0,1fr);gap:36px}.credential-group{scroll-margin-top:84px}.credential-group h2{margin-bottom:16px;text-align:center}.credential-entry{padding:16px 18px}}
+
+/* Launch refinements: preserve the hero composition, with direct section navigation. */
+.contact-pills .pill{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.contact-pills .pill svg{flex:none;width:16px;height:16px;color:var(--orange2)}
+.contact-pills a.pill:focus-visible,.nav a:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--orange2);outline-offset:3px}
+@media(min-width:1101px){
+ .nav{gap:clamp(9px,1.15vw,18px);font-size:clamp(12px,1.05vw,14px);align-items:center;white-space:nowrap}
+ .nav-wrap{gap:12px;padding:0 18px}
+ .brand{font-size:clamp(17px,1.65vw,23px)}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:16px 24px;flex-direction:column;gap:6px;max-height:calc(100dvh - 76px);overflow:auto}
+ .nav.open{display:flex}
+ .nav a{padding:7px 0}
+ .menu-btn{display:block;order:4;width:40px;height:44px;cursor:pointer}
+}
+@media(max-width:760px){
+ .nav{gap:6px;padding:12px 24px}
+ .nav a{padding:6px 0}
+}
